@@ -24,6 +24,14 @@ router.get('/productswitherror', (request, response) => {
    err.statusCode = 400
    throw err
 });
+router.get('/products/id/:id', (request, response) => {
+   const productId = Number(request.params.id);
+   const product = products.find(item => item.id === productId);
 
+   if (!product) {
+      return response.status(404).send('Product not found');
+   }
 
+   return response.json(product);
+});
 module.exports = router;
